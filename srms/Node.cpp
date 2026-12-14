@@ -1,11 +1,14 @@
 // Node.cpp
+#ifndef NODE_CPP
+#define NODE_CPP
+
 #include <iostream>
 #include <string>
 using namespace std;
 
 class Node{
 public:
-    int roll;
+    int roll;   // key
     string name;
     string course;
     double marks;
@@ -18,3 +21,5 @@ public:
         right = nullptr;
     }
 };
+
+#endif

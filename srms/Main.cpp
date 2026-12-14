@@ -5,43 +5,47 @@ using namespace std;
 
 int main(){
     srand(time(0));
-    
+
     SRMS srms;
-    int choice;
+    string choice;
 
     while(true){
         cout << endl;
         cout << "== STUDENT RECORD MANAGEMENT SYSTEM ==" << endl;
-        cout << "1. search" << endl;
-        cout << "2. insert" << endl;
-        cout << "3. delete" << endl;
-        cout << "4. update" << endl;
-        cout << "5. show all" << endl;
-        cout << "0. exit" << endl;
-        cout << "enter choice: ";
-        cin >> choice;
+        cout << "1. Search Record" << endl;
+        cout << "2. Insert Record" << endl;
+        cout << "3. Delete Record" << endl;
+        cout << "4. Update Record" << endl;
+        cout << "5. Show All Records" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Enter choice: ";
 
-        switch(choice){
-            case 0:
-                cout << "exiting..." << endl;
-                return 0;
-            case 1:
-                srms.searchH();
-                break;
-            case 2:
-                srms.insertH();
-                break;
-            case 3:
-                srms.deleteH();
-                break;
-            case 4:
-                srms.updateH();
-                break;
-            case 5:
-                srms.showH();
-                break;
-            default:
-                cout << "invalid choice" << endl;
+        if(!getline(cin >> ws, choice)) srms.clearInput();
+
+        else if(choice == "0"){
+            cout << "Exiting SRMS..." << endl;
+            return 0;
         }
+        else if(choice == "1"){
+            cout << "-- SEARCH RECORD --" << endl;
+            srms.searchH();
+        }
+        else if(choice == "2"){
+            cout << "-- INSERT RECORD --" << endl;
+            srms.insertH();
+        }
+        else if(choice == "3"){
+            cout << "-- DELETE RECORD --" << endl;
+            srms.deleteH();
+        }
+        else if(choice == "4"){
+            cout << "-- UPDATE RECORD --" << endl;
+            srms.updateH();
+        }
+        else if(choice == "5"){
+            cout << "-- SHOW ALL RECORDS --" << endl;
+            srms.showH();
+        }
+        else cout << "Invalid choice!" << endl;
     }
 }

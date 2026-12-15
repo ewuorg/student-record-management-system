@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A(["Start Update"]) --> B["Enter student roll"]
     B --> C{"Valid numeric input?"}

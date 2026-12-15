@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     A([Start: main]) --> B["Seed RNG: srand(time(0))<br/>Instantiate SRMS"]
     B --> C["SRMS() Constructor:<br/>root = nullptr, loadData(root)<br/>from student.csv into BST"]
@@ -12,3 +13,4 @@ flowchart TD
     E -- "5: Show All" --> K["showH() -> showR(root)<br/>In-order traversal print"] --> D
     E -- "Invalid string" --> L["Print 'Invalid choice!'"] --> D
     E -- "0: Exit" --> M["Return 0 -> ~SRMS() calls<br/>freeR(root) to free BST memory"] --> N([End])
+```

@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A(["Start Insertion"]) --> B["Prompt for student details"]
     B --> C["Read Name"]

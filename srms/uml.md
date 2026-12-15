@@ -1,4 +1,4 @@
-classDiagram
+```mermaid classDiagram
     class Node {
         +int roll
         +string name
@@ -44,3 +44,4 @@ classDiagram
     SRMS *-- "1" Data : owns
     SRMS o-- "0..*" Node : root BST
     Data ..> Node : serializes / builds BST
+```

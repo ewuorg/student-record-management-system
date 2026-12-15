@@ -2,6 +2,41 @@
 classDiagram
 direction TB
 
+class Main {
+    +main() int
+}
+
+class SRMS {
+    +Data data
+    +Node* root
+    +SRMS()
+    +getNode(r, n, c, m, g) Node*
+    +isValidName(s) bool
+    +isValidCourse(s) bool
+    +clearInput() void
+    +printRecord(T) void
+    +searchR(T, r) Node*
+    +searchH() void
+    +genRoll() int
+    +insertR(T, N) Node*
+    +insertH() void
+    +minNode(T) Node*
+    +deleteR(T, r) Node*
+    +deleteRecord(r) int
+    +deleteH() void
+    +updateH() void
+    +showR(T) void
+    +showH() void
+    +freeR(T) void
+    +~SRMS()
+}
+
+class Data {
+    +saveR(T, file) void
+    +saveData(root) void
+    +loadData(root) void
+}
+
 class Node {
     +int roll
     +string name
@@ -13,40 +48,10 @@ class Node {
     +Node()
 }
 
-class Data {
-    +saveR(Node* T, ofstream& file) void
-    +saveData(Node* root) void
-    +loadData(Node*& root) void
-}
-
-class SRMS {
-    +Data data
-    +Node* root
-    +SRMS()
-    +getNode(int r, string n, string c, double m, double g) Node*
-    +isValidName(string s) bool
-    +isValidCourse(string s) bool
-    +clearInput() void
-    +printRecord(Node* T) void
-    +searchR(Node* T, int r) Node*
-    +searchH() void
-    +genRoll() int
-    +insertR(Node* T, Node* N) Node*
-    +insertH() void
-    +minNode(Node* T) Node*
-    +deleteR(Node* T, int r) Node*
-    +deleteRecord(int r) int
-    +deleteH() void
-    +updateH() void
-    +showR(Node* T) void
-    +showH() void
-    +freeR(Node* T) void
-    +~SRMS()
-}
-
+Main ..> SRMS : creates
 SRMS *-- Data : contains
-SRMS --> Node : manages BST
-Data --> Node : reads and writes
+SRMS "1" *-- "0..*" Node : owns BST
+Data ..> Node : reads and writes
 Node "1" --> "0..1" Node : left
 Node "1" --> "0..1" Node : right
 ```

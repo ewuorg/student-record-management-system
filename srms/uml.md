@@ -1,4 +1,5 @@
-```mermaid classDiagram
+```mermaid
+classDiagram
     class Node {
         +int roll
         +string name

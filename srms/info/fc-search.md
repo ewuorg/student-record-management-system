@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A(["Start Search"]) --> B["Prompt for roll"]
     B --> C["Read integer and check line"]

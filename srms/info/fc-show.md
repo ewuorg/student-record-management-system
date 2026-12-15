@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A(["Start Show All"]) --> B{"root = nullptr?"}
     B -->|Yes| C["Display No records available."]

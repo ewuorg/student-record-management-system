@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A(["Start Loading"]) --> B["Open student.csv"]
     B --> C{"File opened?"}

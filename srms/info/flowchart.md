@@ -1,16 +1,37 @@
 ```mermaid
 flowchart TD
-    A([Start: main]) --> B["Seed RNG: srand(time(0))<br/>Instantiate SRMS"]
-    B --> C["SRMS() Constructor:<br/>root = nullptr, loadData(root)<br/>from student.csv into BST"]
-    C --> D["Display Main Menu<br/>1. Search | 2. Insert | 3. Delete<br/>4. Update | 5. Show All | 0. Exit"]
-    D --> E{"Read & Validate<br/>Menu Choice"}
+    A(["START"]) --> B["Initialize random seed"]
+    B --> C["Create SRMS object"]
+    C --> D["Initialize root = nullptr"]
+    D --> E["Load student.csv"]
+    E --> F["Build BST from saved records"]
+    F --> G["Display Main Menu"]
 
-    E -- "Invalid / EOF" --> F["clearInput()"] --> D
-    E -- "1: Search" --> G["searchH() -> searchR(root, roll)<br/>Print Record or 'Not found'"] --> D
-    E -- "2: Insert" --> H["insertH(): Validate Name, Course,<br/>Marks, CGPA; genRoll(); insertR();<br/>saveData(root) to student.csv"] --> D
-    E -- "3: Delete" --> I["deleteH() -> deleteRecord(roll)<br/>deleteR() 0/1/2 children;<br/>saveData(root) if found"] --> D
-    E -- "4: Update" --> J["updateH(): Find roll -> Select field<br/>(Name/Course/Marks/CGPA) -> Validate;<br/>saveData(root)"] --> D
-    E -- "5: Show All" --> K["showH() -> showR(root)<br/>In-order traversal print"] --> D
-    E -- "Invalid string" --> L["Print 'Invalid choice!'"] --> D
-    E -- "0: Exit" --> M["Return 0 -> ~SRMS() calls<br/>freeR(root) to free BST memory"] --> N([End])
+    G --> H["Read choice using getline"]
+    H --> I{"Input successful?"}
+
+    I -->|No| J["Call clearInput()"]
+    J --> G
+
+    I -->|Yes| K{"Check choice"}
+
+    K -->|1| L["Search Record"]
+    K -->|2| M["Insert Record"]
+    K -->|3| N["Delete Record"]
+    K -->|4| O["Update Record"]
+    K -->|5| P["Show All Records"]
+    K -->|0| Q["Display Exiting SRMS..."]
+    K -->|Other| R["Display Invalid choice!"]
+
+    L --> G
+    M --> G
+    N --> G
+    O --> G
+    P --> G
+    R --> G
+
+    Q --> S["Return 0 from main()"]
+    S --> T["SRMS destructor called"]
+    T --> U["Free all BST nodes"]
+    U --> V(["END"])
 ```

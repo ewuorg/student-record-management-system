@@ -1,5 +1,4 @@
 ```mermaid
-
 flowchart TD
     A(["insertR(T, N)"]) --> B{"T = nullptr?"}
     B -->|Yes| C["Return N"]
